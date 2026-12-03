@@ -1,0 +1,30 @@
+@model PUCITians_WEB.ViewComponents.NotificationBellViewModel
+
+<div class="nav-item dropdown me-2" id="notification-bell">
+    <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Notifications
+        <span class="badge bg-danger" id="notification-count" style="@(Model.UnreadCount == 0 ? "display:none" : null)">@Model.UnreadCount</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" id="notification-list" style="min-width: 280px;">
+        @if (Model.Items.Count == 0)
+        {
+            <li><span class="dropdown-item-text text-muted" id="notification-empty">No new notifications</span></li>
+        }
+        else
+        {
+            @foreach (var item in Model.Items)
+            {
+                <li>
+                    @if (!string.IsNullOrEmpty(item.Link))
+                    {
+                        <a class="dropdown-item" href="@item.Link">@item.Message</a>
+                    }
+                    else
+                    {
+                        <span class="dropdown-item-text">@item.Message</span>
+                    }
+                </li>
+            }
+        }
+    </ul>
+</div>

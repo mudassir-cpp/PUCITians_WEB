@@ -7,15 +7,50 @@
     <h2>Student Home</h2>
     <p>Welcome, @Model.Name. Join classes, view materials, and see allowed marks.</p>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
     <div class="box">
         <h4>My Classes</h4>
         <ul>
             @foreach (var item in Model.Classes)
             {
-                <li>@item</li>
+                <li>@item.Title <span class="text-muted">(@item.InviteCode)</span></li>
             }
         </ul>
-        <button class="btn btn-primary btn-sm" type="button">Join with invite code</button>
+        <form asp-action="Join" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-auto">
+                <label class="form-label" for="inviteCode">Invite code</label>
+                <input class="form-control form-control-sm" id="inviteCode" name="inviteCode" value="@Model.InviteCode" />
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary btn-sm" type="submit">Join with invite code</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="box">
+        <h4>Recent announcements</h4>
+        <ul>
+            @if (Model.Announcements.Count == 0)
+            {
+                <li class="text-muted">No announcements yet.</li>
+            }
+            else
+            {
+                @foreach (var item in Model.Announcements)
+                {
+                    <li>@item</li>
+                }
+            }
+        </ul>
     </div>
 
     <div class="box">
@@ -33,9 +68,18 @@
         <ul>
             @foreach (var item in Model.Wiki)
             {
-                <li>@item</li>
+                <li>@item.Title <span class="badge bg-secondary">@item.Status</span></li>
             }
         </ul>
-        <button class="btn btn-secondary btn-sm" type="button">Write a guide</button>
+        <form asp-action="SubmitWiki" method="post" class="mt-2">
+            @Html.AntiForgeryToken()
+            <div class="mb-2">
+                <input class="form-control form-control-sm" name="wikiTitle" placeholder="Guide title" value="@Model.WikiTitle" />
+            </div>
+            <div class="mb-2">
+                <textarea class="form-control form-control-sm" name="wikiBody" rows="3" placeholder="Write a short guide">@Model.WikiBody</textarea>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="submit">Write a guide</button>
+        </form>
     </div>
 </div>

@@ -44,6 +44,7 @@ public class AccountController : Controller
         if (user == null)
             return RedirectToAction("Index", "Home");
 
+        await StoreSessionAsync(user);
         return await RedirectToRole(user);
     }
 
@@ -94,14 +95,23 @@ public class AccountController : Controller
 
         await _userManager.AddToRoleAsync(user, model.Role);
         await _signInManager.SignInAsync(user, false);
+        await StoreSessionAsync(user);
         return await RedirectToRole(user);
     }
 
     [HttpPost]
     public async Task<IActionResult> Logout()
     {
+        HttpContext.Session.Clear();
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
+    }
+
+    private async Task StoreSessionAsync(ApplicationUser user)
+    {
+        var roles = await _userManager.GetRolesAsync(user);
+        HttpContext.Session.SetString("FullName", user.FullName ?? user.Email ?? "");
+        HttpContext.Session.SetString("Role", roles.FirstOrDefault() ?? "");
     }
 
     private async Task<IActionResult> RedirectToRole(ApplicationUser user)

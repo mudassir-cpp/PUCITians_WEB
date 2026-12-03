@@ -7,27 +7,65 @@
     <h2>Admin Home</h2>
     <p>Welcome, @Model.Name. Create classes, add teachers, and approve wiki posts.</p>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
     <div class="box">
         <h4>Classes</h4>
         <ul>
             @foreach (var item in Model.Classes)
             {
-                <li>@item</li>
+                <li>@item.Title <span class="text-muted">(@item.InviteCode)</span></li>
             }
         </ul>
-        <button class="btn btn-primary btn-sm" type="button">Create class</button>
-        <button class="btn btn-secondary btn-sm" type="button">Add teacher</button>
+        <form asp-action="CreateClass" method="post" class="row g-2 align-items-end mt-2">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label class="form-label" for="newClassTitle">Title</label>
+                <input class="form-control form-control-sm" id="newClassTitle" name="newClassTitle" value="@Model.NewClassTitle" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="teacherEmail">Teacher email</label>
+                <input class="form-control form-control-sm" id="teacherEmail" name="teacherEmail" value="@Model.TeacherEmail" />
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary btn-sm" type="submit">Create class</button>
+            </div>
+        </form>
     </div>
 
     <div class="box">
         <h4>Pending Wiki Posts</h4>
-        <ul>
-            @foreach (var item in Model.PendingPosts)
-            {
-                <li>@item</li>
-            }
-        </ul>
-        <button class="btn btn-success btn-sm" type="button">Approve</button>
-        <button class="btn btn-danger btn-sm" type="button">Reject</button>
+        @if (Model.PendingPosts.Count == 0)
+        {
+            <p class="text-muted mb-0">No pending posts.</p>
+        }
+        else
+        {
+            <ul class="list-unstyled">
+                @foreach (var item in Model.PendingPosts)
+                {
+                    <li class="d-flex align-items-center gap-2 mb-2">
+                        <span>@item.Title</span>
+                        <form asp-action="ApproveWiki" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                        </form>
+                        <form asp-action="RejectWiki" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
     </div>
 </div>

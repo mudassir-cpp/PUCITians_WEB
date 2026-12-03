@@ -7,16 +7,51 @@
     <h2>Teacher / TA Home</h2>
     <p>Welcome, @Model.Name. Post materials, announcements, and manage marksheet visibility.</p>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
     <div class="box">
         <h4>My Classes</h4>
         <ul>
             @foreach (var item in Model.Classes)
             {
-                <li>@item</li>
+                <li>@item.Title <span class="text-muted">invite @item.InviteCode</span></li>
             }
         </ul>
-        <button class="btn btn-primary btn-sm" type="button">New announcement</button>
-        <button class="btn btn-secondary btn-sm" type="button">Upload material</button>
+
+        <form asp-action="Announce" method="post" class="mt-3">
+            @Html.AntiForgeryToken()
+            <div class="mb-2">
+                <label class="form-label" for="selectedClassId">Class</label>
+                <select class="form-select form-select-sm" id="selectedClassId" name="selectedClassId">
+                    @foreach (var item in Model.Classes)
+                    {
+                        if (item.Id == Model.SelectedClassId)
+                        {
+                            <option value="@item.Id" selected>@item.Title</option>
+                        }
+                        else
+                        {
+                            <option value="@item.Id">@item.Title</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-2">
+                <input class="form-control form-control-sm" name="announcementTitle" placeholder="Announcement title" value="@Model.AnnouncementTitle" />
+            </div>
+            <div class="mb-2">
+                <textarea class="form-control form-control-sm" name="announcementBody" rows="3" placeholder="Announcement body">@Model.AnnouncementBody</textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">New announcement</button>
+            <button class="btn btn-secondary btn-sm" type="button" disabled>Upload material</button>
+        </form>
     </div>
 
     <div class="box">
@@ -27,6 +62,6 @@
                 <li>@item</li>
             }
         </ul>
-        <button class="btn btn-primary btn-sm" type="button">Edit visibility</button>
+        <button class="btn btn-primary btn-sm" type="button" disabled>Edit visibility</button>
     </div>
 </div>

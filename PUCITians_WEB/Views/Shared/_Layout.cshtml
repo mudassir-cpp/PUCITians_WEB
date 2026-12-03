@@ -11,7 +11,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">PUCITians</a>
-            <div class="navbar-nav ms-auto">
+            <div class="navbar-nav ms-auto align-items-lg-center">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     @if (User.IsInRole("Student"))
@@ -26,7 +26,8 @@
                     {
                         <a class="nav-link active" asp-controller="Admin" asp-action="Index">Admin</a>
                     }
-                    <span class="navbar-text me-3">@User.Identity.Name</span>
+                    @await Component.InvokeAsync("NotificationBell")
+                    <span class="navbar-text me-3">@(Context.Session.GetString("FullName") ?? User.Identity.Name)</span>
                     <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                         <button type="submit" class="nav-link btn btn-link">Logout</button>
                     </form>
@@ -46,6 +47,11 @@
         </main>
     </div>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+        <script src="~/js/notifications.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
