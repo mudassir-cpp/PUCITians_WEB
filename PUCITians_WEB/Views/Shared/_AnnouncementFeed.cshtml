@@ -1,0 +1,56 @@
+@model List<AnnouncementItem>
+@{
+    var classId = (int)(ViewBag.ClassId ?? 0);
+    var canTeach = ViewBag.CanTeach as bool? ?? false;
+    var back = canTeach ? $"/Teacher/Class/{classId}?tab=stream" : $"/Student/Class/{classId}?tab=stream";
+}
+
+@if (Model.Count == 0)
+{
+    <div class="empty-card">No announcements yet. The stream is quiet.</div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <article class="stream-card">
+            <div class="stream-avatar">@(item.IsPinned ? "P" : "A")</div>
+            <div class="stream-body">
+                <div class="stream-meta">
+                    <strong>@item.Title</strong>
+                    <span>@item.CreatedAt.ToLocalTime().ToString("dd MMM, HH:mm")</span>
+                </div>
+                @if (item.IsPinned)
+                {
+                    <p class="pin-label">Pinned</p>
+                }
+                <p>@item.Body</p>
+                @if (canTeach)
+                {
+                    <p class="text-muted small">Seen by @item.ReadCount</p>
+                    <form asp-controller="TeacherDesk" asp-action="Pin" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="classId" value="@classId" />
+                        <input type="hidden" name="announcementId" value="@item.Id" />
+                        <button class="text-btn" type="submit">Pin</button>
+                    </form>
+                }
+                @foreach (var comment in item.Comments)
+                {
+                    <div class="comment-row">
+                        <strong>@comment.Author</strong>
+                        <span>@comment.Body</span>
+                    </div>
+                }
+                <form asp-controller="Campus" asp-action="Comment" method="post" class="comment-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="classId" value="@classId" />
+                    <input type="hidden" name="announcementId" value="@item.Id" />
+                    <input type="hidden" name="back" value="@back" />
+                    <input class="form-control" name="body" placeholder="Write a reply" />
+                    <button class="text-btn" type="submit">Reply</button>
+                </form>
+            </div>
+        </article>
+    }
+}

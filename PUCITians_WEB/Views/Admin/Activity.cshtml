@@ -1,0 +1,33 @@
+@model List<ActivityItem>
+@{
+    ViewData["Title"] = "Activity";
+}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Admin</p>
+        <h1 class="page-title">Activity</h1>
+        <p class="page-sub">Recent sign-ins, submissions, and admin changes.</p>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-card">No activity has been recorded yet.</div>
+}
+else
+{
+    <div class="todo-list">
+        @foreach (var item in Model)
+        {
+            <div class="todo-row">
+                <span class="todo-class">@item.Action</span>
+                <span>
+                    <strong>@item.Who</strong>
+                    <small>@item.Detail</small>
+                </span>
+                <time>@item.CreatedAt.AddHours(5).ToString("dd MMM, HH:mm")</time>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,38 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Account</p>
+        <h1 class="page-title">Profile</h1>
+        <p class="page-sub">Your campus details and password.</p>
+    </div>
+</div>
+
+<partial name="_Alerts" />
+
+<div class="profile-grid">
+    <section class="panel">
+        <div class="profile-face">@((Model.FullName.Length == 0 ? "P" : Model.FullName.Substring(0, 1)))</div>
+        <h2>@Model.FullName</h2>
+        <p>@Model.Email</p>
+        <p>@Model.Role @(string.IsNullOrWhiteSpace(Model.RollNumber) ? "" : "· " + Model.RollNumber)</p>
+    </section>
+    <section class="panel">
+        <h2>Change password</h2>
+        <form asp-action="ChangePassword" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label" for="CurrentPassword">Current password</label>
+                <input class="form-control" id="CurrentPassword" name="CurrentPassword" type="password" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="NewPassword">New password</label>
+                <input class="form-control" id="NewPassword" name="NewPassword" type="password" />
+            </div>
+            <button class="solid-btn" type="submit">Save password</button>
+        </form>
+    </section>
+</div>

@@ -8,6 +8,16 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction("Index", "Admin");
+            if (User.IsInRole("Teacher"))
+                return RedirectToAction("Index", "Teacher");
+            if (User.IsInRole("Student"))
+                return RedirectToAction("Index", "Student");
+        }
+
         var model = new LandingViewModel
         {
             Features = new List<string>
@@ -20,6 +30,11 @@ public class HomeController : Controller
             }
         };
         return View(model);
+    }
+
+    public IActionResult Denied()
+    {
+        return View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

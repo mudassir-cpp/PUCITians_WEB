@@ -1,0 +1,66 @@
+@model ClassPageViewModel
+
+<div class="panel mt-3">
+    <div class="panel-head"><h2>Assignments</h2></div>
+    @if (Model.CanTeach)
+    {
+        <form asp-controller="TeacherDesk" asp-action="AddAssignment" method="post" class="composer">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="classId" value="@Model.Id" />
+            <input class="form-control mb-2" name="title" placeholder="Assignment title" />
+            <textarea class="form-control mb-2" name="details" rows="2" placeholder="What to submit"></textarea>
+            <input class="form-control mb-2" type="datetime-local" name="dueAt" />
+            <button class="solid-btn" type="submit">Post assignment</button>
+        </form>
+        <form asp-controller="TeacherDesk" asp-action="UploadMaterial" method="post" enctype="multipart/form-data" class="composer">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="classId" value="@Model.Id" />
+            <input class="form-control mb-2" name="title" placeholder="File title" />
+            <input class="form-control mb-2" type="file" name="file" />
+            <button class="solid-btn" type="submit">Upload file</button>
+        </form>
+    }
+    @foreach (var item in Model.Assignments)
+    {
+        <article class="stream-card">
+            <div class="stream-body">
+                <strong>@item.Title</strong>
+                <p>@item.Details</p>
+                <p class="text-muted">Due @item.DueAt.AddHours(5).ToString("dd MMM, HH:mm") · @(item.Closed ? "Closed" : item.AllowLate ? "Late work open" : "Open")</p>
+                @if (Model.CanTeach)
+                {
+                    <form asp-controller="TeacherDesk" asp-action="ToggleLate" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="classId" value="@Model.Id" />
+                        <input type="hidden" name="assignmentId" value="@item.Id" />
+                        <button class="text-btn" type="submit">@(item.AllowLate ? "Lock late work" : "Allow late work")</button>
+                    </form>
+                    @foreach (var submission in item.Submissions)
+                    {
+                        <div class="comment-row">
+                            <a href="/Campus/DownloadSubmission/@submission.Id">@submission.Student · @submission.FileName</a>
+                            <span>@(submission.IsLate ? "Late" : "On time")</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    @if (item.MyFile != null)
+                    {
+                        <p>Submitted: @item.MyFile @(item.MyLate ? "(late)" : "")</p>
+                    }
+                    @if (!item.Closed)
+                    {
+                        <form asp-controller="Campus" asp-action="SubmitAssignment" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="classId" value="@Model.Id" />
+                            <input type="hidden" name="assignmentId" value="@item.Id" />
+                            <input class="form-control mb-2" type="file" name="file" />
+                            <button class="solid-btn" type="submit">Submit</button>
+                        </form>
+                    }
+                }
+            </div>
+        </article>
+    }
+</div>

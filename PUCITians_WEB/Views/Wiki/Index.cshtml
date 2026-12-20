@@ -1,0 +1,123 @@
+@model List<WikiListItem>
+@{
+    ViewData["Title"] = "Wiki";
+    var mine = ViewBag.MyPosts as List<WikiListItem> ?? new List<WikiListItem>();
+    var tab = Context.Request.Query["tab"].ToString() == "drafts" && User.IsInRole("Student") ? "drafts" : "notes";
+    var openWrite = tab == "drafts" && TempData.Peek("Error") != null;
+}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Campus</p>
+        <h1 class="page-title">Wiki</h1>
+        <p class="page-sub">Approved notes stay on this page. Drafts stay with the student.</p>
+    </div>
+    @if (User.IsInRole("Student"))
+    {
+        <button class="solid-btn" type="button" id="toggle-write">Write guide</button>
+    }
+</div>
+
+<partial name="_Alerts" />
+
+@if (User.IsInRole("Admin"))
+{
+    var pending = ViewBag.PendingPosts as List<WikiListItem> ?? new List<WikiListItem>();
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Approve wiki</h2>
+            <span class="page-sub">@pending.Count waiting</span>
+        </div>
+        @if (pending.Count == 0)
+        {
+            <p class="text-muted mb-0">No wiki posts are waiting.</p>
+        }
+        else
+        {
+            @foreach (var item in pending)
+            {
+                <article class="review-card">
+                    <div>
+                        <strong>@item.Title</strong>
+                        <p>@item.Body</p>
+                    </div>
+                    <div class="review-actions">
+                        <form asp-controller="Admin" asp-action="ApproveWiki" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="back" value="/Wiki" />
+                            <button class="solid-btn" type="submit">Approve</button>
+                        </form>
+                        <form asp-controller="Admin" asp-action="RejectWiki" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="back" value="/Wiki" />
+                            <button class="text-btn" type="submit">Reject</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        }
+    </section>
+}
+
+@if (User.IsInRole("Student"))
+{
+    <form asp-controller="Student" asp-action="SubmitWiki" method="post" class="composer @(openWrite ? null : "is-closed")" id="write-panel">
+        @Html.AntiForgeryToken()
+        <input class="form-control mb-2" name="wikiTitle" placeholder="Title" />
+        <textarea class="form-control mb-3" name="wikiBody" rows="4" placeholder="Short guide"></textarea>
+        <button class="solid-btn" type="submit">Submit for review</button>
+    </form>
+
+    <div class="class-tabs" role="tablist">
+        <button type="button" class="@(tab == "notes" ? "active" : null)" data-tab="notes">Notes</button>
+        <button type="button" class="@(tab == "drafts" ? "active" : null)" data-tab="drafts">My drafts</button>
+    </div>
+}
+
+<section class="tab-panel @(tab == "notes" ? "active" : null)" id="tab-notes">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-card">No approved notes yet.</div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <article class="stream-card">
+                <div class="stream-avatar">W</div>
+                <div>
+                    <strong>@item.Title</strong>
+                    <p>@item.Body</p>
+                </div>
+            </article>
+        }
+    }
+</section>
+
+@if (User.IsInRole("Student"))
+{
+    <section class="tab-panel @(tab == "drafts" ? "active" : null)" id="tab-drafts">
+        @if (mine.Count == 0)
+        {
+            <div class="empty-card">No drafts yet.</div>
+        }
+        else
+        {
+            @foreach (var item in mine)
+            {
+                <article class="stream-card">
+                    <div class="stream-avatar">D</div>
+                    <div>
+                        <div class="stream-meta">
+                            <strong>@item.Title</strong>
+                            <span>@item.Status</span>
+                        </div>
+                        <p>@item.Body</p>
+                    </div>
+                </article>
+            }
+        }
+    </section>
+}

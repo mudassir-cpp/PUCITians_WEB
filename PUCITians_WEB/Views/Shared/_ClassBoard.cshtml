@@ -1,0 +1,139 @@
+@model ClassPageViewModel
+@{
+    var backChat = Model.CanTeach ? $"/Teacher/Class/{Model.Id}?tab=chat" : $"/Student/Class/{Model.Id}?tab=chat";
+    var tab = Context.Request.Query["tab"].ToString();
+}
+
+<section class="tab-panel @(tab == "chat" ? "active" : null)" id="tab-chat">
+    <div class="panel">
+        <div class="panel-head"><h2>Class chat</h2></div>
+        @if (Model.Chat.Count == 0)
+        {
+            <p class="text-muted">No messages yet. Say hello.</p>
+        }
+        @foreach (var message in Model.Chat)
+        {
+            <div class="comment-row">
+                <strong>@message.Author</strong>
+                <span>@message.Body</span>
+            </div>
+        }
+        <form asp-controller="Campus" asp-action="Chat" method="post" class="comment-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="classId" value="@Model.Id" />
+            <input type="hidden" name="back" value="@backChat" />
+            <input class="form-control" name="body" placeholder="Message the class" />
+            <button class="solid-btn" type="submit">Send</button>
+        </form>
+    </div>
+</section>
+
+<section class="tab-panel @(tab == "attend" ? "active" : null)" id="tab-attend">
+    <div class="panel">
+        <div class="panel-head"><h2>Attendance</h2></div>
+        @if (Model.CanTeach)
+        {
+            <form asp-controller="TeacherDesk" asp-action="SaveAttendance" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="classId" value="@Model.Id" />
+                <input class="form-control mb-2" type="date" name="day" value="@DateTime.UtcNow.AddHours(5).ToString("yyyy-MM-dd")" />
+                @foreach (var row in Model.Rows)
+                {
+                    <label class="roster-row">
+                        <span><strong>@row.Name</strong> @row.RollNumber</span>
+                        <input type="checkbox" name="present_@row.StudentId" />
+                    </label>
+                }
+                <button class="solid-btn" type="submit">Save attendance</button>
+            </form>
+        }
+        else if (Model.Attendance.Count == 0)
+        {
+            <p class="text-muted mb-0">No attendance has been marked yet.</p>
+        }
+        else
+        {
+            @foreach (var item in Model.Attendance)
+            {
+                <div class="grade-row">
+                    <span>@item.Day.ToString("dd MMM yyyy")</span>
+                    <strong>@(item.Present ? "Present" : "Absent")</strong>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<section class="tab-panel @(tab == "quiz" ? "active" : null)" id="tab-quiz">
+    <div class="panel">
+        <div class="panel-head"><h2>Quizzes</h2></div>
+        @if (Model.CanTeach)
+        {
+            <form asp-controller="TeacherDesk" asp-action="AddQuiz" method="post" class="composer">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="classId" value="@Model.Id" />
+                <input class="form-control mb-2" name="title" placeholder="Quiz title" />
+                <input class="form-control mb-2" type="datetime-local" name="dueAt" />
+                <input class="form-control mb-2" name="prompt" placeholder="Question" />
+                <input class="form-control mb-2" name="optionA" placeholder="Option A" />
+                <input class="form-control mb-2" name="optionB" placeholder="Option B" />
+                <input class="form-control mb-2" name="optionC" placeholder="Option C" />
+                <input class="form-control mb-2" name="optionD" placeholder="Option D" />
+                <select class="form-select mb-2" name="correctIndex">
+                    <option value="0">A is correct</option>
+                    <option value="1">B is correct</option>
+                    <option value="2">C is correct</option>
+                    <option value="3">D is correct</option>
+                </select>
+                <button class="solid-btn" type="submit">Add quiz</button>
+            </form>
+        }
+        @foreach (var quiz in Model.Quizzes)
+        {
+            <article class="stream-card">
+                <div class="stream-body">
+                    <strong>@quiz.Title</strong>
+                    <p class="text-muted">Due @quiz.DueAt.AddHours(5).ToString("dd MMM, HH:mm")</p>
+                    @if (Model.CanTeach)
+                    {
+                        <form asp-controller="TeacherDesk" asp-action="ShareQuiz" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="classId" value="@Model.Id" />
+                            <input type="hidden" name="quizId" value="@quiz.Id" />
+                            <button class="text-btn" type="submit">@(quiz.ScoresVisible ? "Hide scores" : "Share scores")</button>
+                        </form>
+                    }
+                    else if (quiz.MyScore != null)
+                    {
+                        <p>Your score: @quiz.MyScore / @quiz.MyTotal</p>
+                    }
+                    else if (quiz.Submitted)
+                    {
+                        <p>Submitted. The score stays hidden until your teacher shares it.</p>
+                    }
+                    else if (!Model.CanTeach && DateTime.UtcNow <= quiz.DueAt)
+                    {
+                        <form asp-controller="Campus" asp-action="SubmitQuiz" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="classId" value="@Model.Id" />
+                            <input type="hidden" name="quizId" value="@quiz.Id" />
+                            @foreach (var question in quiz.Questions)
+                            {
+                                <p>@question.Prompt</p>
+                                <label><input type="radio" name="q@(question.Id)" value="0" /> @question.OptionA</label><br />
+                                <label><input type="radio" name="q@(question.Id)" value="1" /> @question.OptionB</label><br />
+                                <label><input type="radio" name="q@(question.Id)" value="2" /> @question.OptionC</label><br />
+                                <label><input type="radio" name="q@(question.Id)" value="3" /> @question.OptionD</label>
+                            }
+                            <button class="solid-btn mt-2" type="submit">Submit quiz</button>
+                        </form>
+                    }
+                    else if (!Model.CanTeach)
+                    {
+                        <p>This quiz is closed.</p>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>

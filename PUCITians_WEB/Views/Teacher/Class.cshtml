@@ -1,0 +1,187 @@
+@model ClassPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var tones = new[] { "#e07a5f", "#7dcea0", "#f2c14e", "#c9b6e4", "#7eb6d9", "#f4a28c" };
+    var tone = tones[Model.Id % tones.Length];
+    var tab = Context.Request.Query["tab"].ToString();
+    if (tab is not ("work" or "grades" or "people" or "chat" or "attend" or "quiz"))
+        tab = "stream";
+}
+
+<section class="class-banner" style="background:@tone">
+    <p class="class-kicker">@Model.Instructor · @Model.InviteCode</p>
+    <h1>@Model.Title</h1>
+</section>
+
+<div class="class-tabs" role="tablist">
+    <button type="button" class="@(tab == "stream" ? "active" : null)" data-tab="stream">Stream</button>
+    <button type="button" class="@(tab == "work" ? "active" : null)" data-tab="work">Classwork</button>
+    <button type="button" class="@(tab == "people" ? "active" : null)" data-tab="people">People</button>
+    <button type="button" class="@(tab == "grades" ? "active" : null)" data-tab="grades">Grades</button>
+    <button type="button" class="@(tab == "chat" ? "active" : null)" data-tab="chat">Chat</button>
+    <button type="button" class="@(tab == "attend" ? "active" : null)" data-tab="attend">Attend</button>
+    <button type="button" class="@(tab == "quiz" ? "active" : null)" data-tab="quiz">Quiz</button>
+</div>
+
+<partial name="_Alerts" />
+
+<section class="tab-panel @(tab == "stream" ? "active" : null)" id="tab-stream">
+    <div class="stream-layout">
+        <div>
+            <form asp-action="Announce" method="post" class="composer">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="selectedClassId" value="@Model.Id" />
+                <input class="form-control mb-2" name="announcementTitle" placeholder="Title" />
+                <textarea class="form-control mb-2" name="announcementBody" rows="3" placeholder="Announce something to your class"></textarea>
+                <button class="solid-btn" type="submit">Post</button>
+                <button type="button" class="text-btn" id="refresh-feed" data-class-id="@Model.Id" data-feed-url="@Url.Action("Feed", "Teacher")">Refresh</button>
+            </form>
+            <div id="feed">
+                <partial name="_AnnouncementFeed" model="Model.Announcements" />
+            </div>
+        </div>
+        <aside class="rail">
+            <div class="rail-card">
+                <h2>Class code</h2>
+                <p class="code-text">@Model.InviteCode</p>
+                <p>Students join with this code.</p>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="tab-panel @(tab == "work" ? "active" : null)" id="tab-work">
+    <div class="panel-head">
+        <h2>Classwork</h2>
+    </div>
+    <p class="text-muted">Click a folder to open the study files.</p>
+    <partial name="_MaterialList" model="Model.Materials" />
+    <form asp-action="AddMaterial" method="post" class="composer">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <p class="section-label">Add classwork</p>
+        <div class="row g-2">
+            <div class="col-md-4"><input class="form-control" name="materialTitle" placeholder="Title" /></div>
+            <div class="col-md-4"><input class="form-control" name="materialUrl" placeholder="https://..." /></div>
+            <div class="col-md-2">
+                <select class="form-select" name="materialKind">
+                    <option>Slides</option>
+                    <option>Drive</option>
+                    <option>GitHub</option>
+                    <option>Past paper</option>
+                    <option>Lab</option>
+                </select>
+            </div>
+            <div class="col-md-2"><button class="solid-btn w-100" type="submit">Add</button></div>
+        </div>
+    </form>
+    <partial name="_Assignments" model="Model" />
+</section>
+
+<section class="tab-panel @(tab == "people" ? "active" : null)" id="tab-people">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Students</h2>
+            <span class="page-sub">@Model.Rows.Count enrolled</span>
+        </div>
+        <form asp-controller="TeacherDesk" asp-action="AddAssistant" method="post" class="join-bar">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="classId" value="@Model.Id" />
+            <input class="form-control" name="email" placeholder="TA email" />
+            <button class="text-btn" type="submit">Add TA</button>
+        </form>
+        @if (Model.Assistants.Count > 0)
+        {
+            <p>TAs: @string.Join(", ", Model.Assistants)</p>
+        }
+        @if (Model.Rows.Count == 0)
+        {
+            <p class="text-muted mb-0">No students have joined yet.</p>
+        }
+        else
+        {
+            @foreach (var row in Model.Rows)
+            {
+                <div class="roster-row">
+                    <strong>@row.Name</strong>
+                    <span>@row.RollNumber</span>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<section class="tab-panel @(tab == "grades" ? "active" : null)" id="tab-grades">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Gradebook</h2>
+            <a href="/TeacherDesk/ExportMarks?classId=@Model.Id">Export CSV</a>
+        </div>
+        <form asp-action="AddColumn" method="post" class="join-bar">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input class="form-control" name="columnName" placeholder="New column" />
+            <button class="text-btn" type="submit">Add column</button>
+        </form>
+
+        @if (Model.Columns.Count == 0)
+        {
+            <p class="text-muted mb-0">No grade columns yet.</p>
+        }
+        else
+        {
+            <div class="mb-3">
+                @foreach (var column in Model.Columns)
+                {
+                    <form asp-action="ToggleColumn" method="post" class="d-inline-block me-2 mb-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="columnId" value="@column.Id" />
+                        <button class="btn btn-sm @(column.VisibleToStudents ? "btn-success" : "btn-outline-secondary")" type="submit">
+                            @column.Name · @(column.VisibleToStudents ? "Visible" : "Hidden")
+                        </button>
+                    </form>
+                }
+            </div>
+
+            <form asp-action="SaveMarks" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="table-responsive">
+                    <table class="table align-middle mark-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                @foreach (var column in Model.Columns)
+                                {
+                                    <th>@column.Name</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in Model.Rows)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@row.Name</strong>
+                                        <div class="text-muted small">@row.RollNumber</div>
+                                    </td>
+                                    @foreach (var column in Model.Columns)
+                                    {
+                                        var score = row.Scores.ContainsKey(column.Id) ? row.Scores[column.Id] : null;
+                                        <td>
+                                            <input class="form-control form-control-sm" name="score_@(column.Id)_@row.StudentId" value="@(score?.ToString("0.##"))" />
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <button class="solid-btn" type="submit">Save grades</button>
+            </form>
+        }
+    </div>
+</section>
+
+<partial name="_ClassBoard" model="Model" />

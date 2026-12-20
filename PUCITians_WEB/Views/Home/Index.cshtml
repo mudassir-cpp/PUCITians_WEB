@@ -3,24 +3,30 @@
     ViewData["Title"] = "PUCITians";
 }
 
-<div class="mt-4">
-    <div class="p-4 mb-4 bg-primary text-white rounded">
-        <h1>PUCITians</h1>
-        <p>Academic hub for PUCIT students. Classes, materials, marks, and wiki in one place.</p>
-        <a class="btn btn-light" asp-controller="Account" asp-action="Register">Signup</a>
-        <a class="btn btn-outline-light" asp-controller="Account" asp-action="Login">Login</a>
+<section class="home-hero">
+    <p class="eyebrow">PUCIT academic hub</p>
+    <h1>Your PUCIT classes, in one place.</h1>
+    <p class="page-sub">Open a class, read the stream, and see only the marks shared with you.</p>
+    <div class="join-bar">
+        <a class="solid-btn" asp-controller="Account" asp-action="Login">Login</a>
+        <a class="text-btn" asp-controller="Account" asp-action="Register">Create account</a>
     </div>
+</section>
 
-    <h3>Features</h3>
-    <ul>
-        @foreach (var feature in Model.Features)
-        {
-            <li>@feature</li>
-        }
-    </ul>
-
-    <h3>Role pages</h3>
-    <a class="btn btn-secondary me-2" asp-controller="Student" asp-action="Index">Student Home</a>
-    <a class="btn btn-secondary me-2" asp-controller="Teacher" asp-action="Index">Teacher Home</a>
-    <a class="btn btn-secondary" asp-controller="Admin" asp-action="Index">Admin Home</a>
+<div class="step-row">
+    <article>
+        <span>1</span>
+        <h2>Join</h2>
+        <p>Enter the class code from your teacher.</p>
+    </article>
+    <article>
+        <span>2</span>
+        <h2>Follow the stream</h2>
+        <p>Announcements and classwork stay inside the class.</p>
+    </article>
+    <article>
+        <span>3</span>
+        <h2>Check grades</h2>
+        <p>Only columns marked visible appear on your grade page.</p>
+    </article>
 </div>

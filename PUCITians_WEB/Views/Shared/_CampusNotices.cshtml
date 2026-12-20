@@ -1,0 +1,15 @@
+@model List<CampusNoticeItem>
+@if (Model.Count > 0)
+{
+    <section class="notice-stack">
+        @foreach (var notice in Model)
+        {
+            <article class="notice-card">
+                <p class="eyebrow">Campus notice</p>
+                <strong>@notice.Title</strong>
+                <p>@notice.Body</p>
+                <small>@notice.CreatedAt.AddHours(5).ToString("dd MMM, HH:mm")</small>
+            </article>
+        }
+    </section>
+}

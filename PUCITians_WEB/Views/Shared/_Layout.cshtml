@@ -4,49 +4,67 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - PUCITians</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" asp-controller="Home" asp-action="Index">PUCITians</a>
-            <div class="navbar-nav ms-auto align-items-lg-center">
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    @if (User.IsInRole("Student"))
-                    {
-                        <a class="nav-link active" asp-controller="Student" asp-action="Index">Student</a>
-                    }
-                    else if (User.IsInRole("Teacher"))
-                    {
-                        <a class="nav-link active" asp-controller="Teacher" asp-action="Index">Teacher</a>
-                    }
-                    else if (User.IsInRole("Admin"))
-                    {
-                        <a class="nav-link active" asp-controller="Admin" asp-action="Index">Admin</a>
-                    }
-                    @await Component.InvokeAsync("NotificationBell")
-                    <span class="navbar-text me-3">@(Context.Session.GetString("FullName") ?? User.Identity.Name)</span>
-                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                        <button type="submit" class="nav-link btn btn-link">Logout</button>
-                    </form>
-                }
-                else
-                {
-                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
-                    <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
-                    <a class="nav-link" asp-controller="Account" asp-action="Register">Signup</a>
-                }
-            </div>
+<body class="app-shell">
+    <header class="app-bar">
+        <div class="app-bar-left">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideNav" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            }
+            <a class="app-brand" asp-controller="@(User.IsInRole("Admin") ? "Admin" : User.IsInRole("Teacher") ? "Teacher" : User.IsInRole("Student") ? "Student" : "Home")" asp-action="Index">
+                <span class="app-mark">P</span>
+                PUCITians
+            </a>
         </div>
-    </nav>
-    <div class="container">
-        <main role="main" class="pb-3">
+        <div class="app-bar-right">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @await Component.InvokeAsync("NotificationBell")
+                <a class="app-user" asp-controller="Account" asp-action="Profile">@(Context.Session.GetString("FullName") ?? User.Identity.Name)</a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="text-btn">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a class="text-btn" asp-controller="Account" asp-action="Login">Login</a>
+                <a class="solid-btn" asp-controller="Account" asp-action="Register">Signup</a>
+            }
+        </div>
+    </header>
+
+    <div class="app-body">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <aside class="side-nav d-none d-lg-flex">
+                @await Component.InvokeAsync("ClassNav")
+            </aside>
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="sideNav">
+                <div class="offcanvas-header">
+                    <strong>PUCITians</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    @await Component.InvokeAsync("ClassNav")
+                </div>
+            </div>
+        }
+        <main class="app-main" role="main">
             @RenderBody()
         </main>
     </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @if (User.Identity?.IsAuthenticated == true)
     {
         <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>

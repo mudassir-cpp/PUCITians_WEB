@@ -1,0 +1,16 @@
+<nav class="side-links">
+    @if (User.IsInRole("Student"))
+    {
+        <a asp-controller="Student" asp-action="Index">Classes</a>
+    }
+    else if (User.IsInRole("Teacher"))
+    {
+        <a asp-controller="Teacher" asp-action="Index">Classes</a>
+    }
+    else if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="Admin" asp-action="Index">Classes</a>
+        <a asp-controller="Admin" asp-action="Users">People</a>
+    }
+    <a asp-controller="Wiki" asp-action="Index">Wiki</a>
+</nav>

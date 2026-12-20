@@ -1,0 +1,63 @@
+@model PUCITians_WEB.ViewComponents.ClassNavViewModel
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var routeId = ViewContext.RouteData.Values["id"]?.ToString();
+    var homeController = Model.Role switch
+    {
+        "Admin" => "Admin",
+        "Teacher" => "Teacher",
+        _ => "Student"
+    };
+    var classesActive = controller == homeController && action == "Index";
+}
+
+<nav class="side-links">
+    <a class="@(classesActive ? "active" : null)" asp-controller="@homeController" asp-action="Index">Classes</a>
+
+    @if (Model.Role == "Student")
+    {
+        <a class="@(controller == "Student" && action == "Todo" ? "active" : null)" asp-controller="Student" asp-action="Todo">To-do</a>
+    }
+
+    <a class="@(controller == "Material" ? "active" : null)" asp-controller="Material" asp-action="Index">Material</a>
+    <a class="@(controller == "Campus" && action == "Today" ? "active" : null)" href="/Today">Today</a>
+    <a class="@(controller == "Campus" && action == "Calendar" ? "active" : null)" href="/Calendar">Calendar</a>
+    <a class="@(controller == "Campus" && action == "Search" ? "active" : null)" href="/Search">Search</a>
+    <a class="@(controller == "Account" && action == "Profile" ? "active" : null)" asp-controller="Account" asp-action="Profile">Profile</a>
+
+    @if (Model.Role == "Admin")
+    {
+        <a class="@(controller == "Admin" && action == "Review" ? "active" : null)" asp-controller="Admin" asp-action="Review">Review</a>
+        <a class="@(controller == "Admin" && action == "Users" ? "active" : null)" asp-controller="Admin" asp-action="Users">People</a>
+        <a class="@(controller == "Admin" && action == "Activity" ? "active" : null)" asp-controller="Admin" asp-action="Activity">Activity</a>
+    }
+
+    @if (Model.Classes.Count > 0)
+    {
+        <p class="side-label">@(Model.Role == "Teacher" ? "Teaching" : Model.Role == "Admin" ? "All classes" : "Enrolled")</p>
+        @foreach (var item in Model.Classes)
+        {
+            var onClass = action == "Class" && routeId == item.Id.ToString();
+            if (Model.Role == "Teacher")
+            {
+                <a class="side-class @(onClass ? "active" : null)" asp-controller="Teacher" asp-action="Class" asp-route-id="@item.Id">@item.Title</a>
+            }
+            else if (Model.Role == "Student")
+            {
+                <a class="side-class @(onClass ? "active" : null)" asp-controller="Student" asp-action="Class" asp-route-id="@item.Id">@item.Title</a>
+            }
+            else
+            {
+                <span class="side-class">@item.Title</span>
+            }
+        }
+        @if (Model.Role == "Admin" && Model.TotalClasses > Model.Classes.Count)
+        {
+            <a class="side-class" asp-controller="Admin" asp-action="Index">All @Model.TotalClasses classes</a>
+        }
+    }
+
+    <p class="side-label">Campus</p>
+    <a class="@(controller == "Wiki" ? "active" : null)" asp-controller="Wiki" asp-action="Index">Wiki</a>
+</nav>

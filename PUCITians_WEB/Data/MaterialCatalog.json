@@ -1,0 +1,1461 @@
+{
+  "shared": [
+    {
+      "code": "CLS-01",
+      "title": "How classwork works",
+      "kind": "Guide"
+    },
+    {
+      "code": "CLS-02",
+      "title": "Using the class tabs",
+      "kind": "Notes"
+    },
+    {
+      "code": "CLS-03",
+      "title": "Try the classwork tab",
+      "kind": "Practice"
+    },
+    {
+      "code": "CLS-04",
+      "title": "Classwork check",
+      "kind": "Revision"
+    }
+  ],
+  "courses": {
+    "ALG": {
+      "name": "Analysis of Algorithms",
+      "files": [
+        {
+          "code": "ALG-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ALG-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ALG-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ALG-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ICT": {
+      "name": "Applications of ICT",
+      "files": [
+        {
+          "code": "ICT-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ICT-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ICT-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ICT-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ICTL": {
+      "name": "Applications of ICT Lab",
+      "files": [
+        {
+          "code": "ICTL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ICTL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ICTL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ICTL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "AML": {
+      "name": "Applications of Machine Learning",
+      "files": [
+        {
+          "code": "AML-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "AML-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "AML-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "AML-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PHY": {
+      "name": "Applied Physics",
+      "files": [
+        {
+          "code": "PHY-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PHY-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PHY-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PHY-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PHYL": {
+      "name": "Applied Physics Lab",
+      "files": [
+        {
+          "code": "PHYL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PHYL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PHYL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PHYL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "AI": {
+      "name": "Artificial Intelligence",
+      "files": [
+        {
+          "code": "AI-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "AI-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "AI-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "AI-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "BPE": {
+      "name": "Business Process Engineering",
+      "files": [
+        {
+          "code": "BPE-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "BPE-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "BPE-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "BPE-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "CAL": {
+      "name": "Calculus and Analytical Geometry",
+      "files": [
+        {
+          "code": "CAL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "CAL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "CAL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "CAL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "CIV": {
+      "name": "Civics and Community Management",
+      "files": [
+        {
+          "code": "CIV-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "CIV-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "CIV-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "CIV-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "CLD": {
+      "name": "Cloud Computing",
+      "files": [
+        {
+          "code": "CLD-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "CLD-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "CLD-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "CLD-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "CA": {
+      "name": "Computer Architecture",
+      "files": [
+        {
+          "code": "CA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "CA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "CA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "CA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "COAL": {
+      "name": "Computer Organization and Assembly Language",
+      "files": [
+        {
+          "code": "COAL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "COAL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "COAL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "COAL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "COALL": {
+      "name": "Computer Organization and Assembly Language Lab",
+      "files": [
+        {
+          "code": "COALL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "COALL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "COALL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "COALL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "CV": {
+      "name": "Computer Vision",
+      "files": [
+        {
+          "code": "CV-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "CV-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "CV-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "CV-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DS": {
+      "name": "Data Science",
+      "files": [
+        {
+          "code": "DS-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DS-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DS-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DS-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DBA": {
+      "name": "Database Administration and Management",
+      "files": [
+        {
+          "code": "DBA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DBA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DBA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DBA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DBS": {
+      "name": "Database Systems",
+      "files": [
+        {
+          "code": "DBS-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DBS-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DBS-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DBS-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DBSL": {
+      "name": "Database Systems Lab",
+      "files": [
+        {
+          "code": "DBSL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DBSL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DBSL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DBSL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DLD": {
+      "name": "Digital Logic Design",
+      "files": [
+        {
+          "code": "DLD-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DLD-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DLD-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DLD-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DLDL": {
+      "name": "Digital Logic Design Lab",
+      "files": [
+        {
+          "code": "DLDL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DLDL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DLDL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DLDL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "DIS": {
+      "name": "Discrete Structure",
+      "files": [
+        {
+          "code": "DIS-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "DIS-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "DIS-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "DIS-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ENT": {
+      "name": "Entrepreneurship",
+      "files": [
+        {
+          "code": "ENT-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ENT-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ENT-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ENT-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "FEQ1": {
+      "name": "Fehm-e-Quran I",
+      "files": [
+        {
+          "code": "FEQ1-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "FEQ1-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "FEQ1-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "FEQ1-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "FEQ3": {
+      "name": "Fehm-e-Quran III",
+      "files": [
+        {
+          "code": "FEQ3-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "FEQ3-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "FEQ3-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "FEQ3-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ENG": {
+      "name": "Functional English",
+      "files": [
+        {
+          "code": "ENG-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ENG-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ENG-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ENG-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "GAME": {
+      "name": "Game Design and Development",
+      "files": [
+        {
+          "code": "GAME-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "GAME-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "GAME-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "GAME-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "HCI": {
+      "name": "Human Computer Interaction",
+      "files": [
+        {
+          "code": "HCI-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "HCI-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "HCI-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "HCI-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ICP": {
+      "name": "Ideology and Constitution of Pakistan",
+      "files": [
+        {
+          "code": "ICP-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ICP-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ICP-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ICP-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "SEC": {
+      "name": "Information Security",
+      "files": [
+        {
+          "code": "SEC-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "SEC-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "SEC-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "SEC-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ECO": {
+      "name": "Introduction to Economics",
+      "files": [
+        {
+          "code": "ECO-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ECO-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ECO-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ECO-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "MGT": {
+      "name": "Introduction to Management",
+      "files": [
+        {
+          "code": "MGT-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "MGT-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "MGT-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "MGT-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ISL": {
+      "name": "Islamic Studies",
+      "files": [
+        {
+          "code": "ISL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ISL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ISL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ISL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "LA": {
+      "name": "Linear Algebra",
+      "files": [
+        {
+          "code": "LA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "LA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "LA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "LA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "ML": {
+      "name": "Machine Learning",
+      "files": [
+        {
+          "code": "ML-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "ML-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "ML-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "ML-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "MATH": {
+      "name": "Math Deficiency I",
+      "files": [
+        {
+          "code": "MATH-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "MATH-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "MATH-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "MATH-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "MAD": {
+      "name": "Mobile Application Development",
+      "files": [
+        {
+          "code": "MAD-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "MAD-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "MAD-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "MAD-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "OOP": {
+      "name": "Object Oriented Programming",
+      "files": [
+        {
+          "code": "OOP-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "OOP-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "OOP-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "OOP-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "OOPL": {
+      "name": "Object Oriented Programming Lab",
+      "files": [
+        {
+          "code": "OOPL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "OOPL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "OOPL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "OOPL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PKS": {
+      "name": "Pakistan Studies",
+      "files": [
+        {
+          "code": "PKS-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PKS-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PKS-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PKS-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PDC": {
+      "name": "Parallel and Distributed Computing",
+      "files": [
+        {
+          "code": "PDC-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PDC-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PDC-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PDC-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PP": {
+      "name": "Professional Practices",
+      "files": [
+        {
+          "code": "PP-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PP-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PP-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PP-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PF": {
+      "name": "Programming Fundamentals",
+      "files": [
+        {
+          "code": "PF-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PF-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PF-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PF-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "PFL": {
+      "name": "Programming Fundamentals Lab",
+      "files": [
+        {
+          "code": "PFL-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "PFL-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "PFL-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "PFL-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "QT1": {
+      "name": "Quran Translation I",
+      "files": [
+        {
+          "code": "QT1-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "QT1-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "QT1-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "QT1-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "QT3": {
+      "name": "Quran Translation III",
+      "files": [
+        {
+          "code": "QT3-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "QT3-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "QT3-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "QT3-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "QT5": {
+      "name": "Quran Translation V",
+      "files": [
+        {
+          "code": "QT5-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "QT5-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "QT5-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "QT5-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "QT7": {
+      "name": "Quran Translation VII",
+      "files": [
+        {
+          "code": "QT7-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "QT7-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "QT7-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "QT7-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "SDA": {
+      "name": "Software Design and Architecture",
+      "files": [
+        {
+          "code": "SDA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "SDA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "SDA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "SDA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "files": [
+        {
+          "code": "SE-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "SE-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "SE-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "SE-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "SRE": {
+      "name": "Software Requirement Engineering",
+      "files": [
+        {
+          "code": "SRE-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "SRE-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "SRE-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "SRE-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "SNA": {
+      "name": "System and Network Administration",
+      "files": [
+        {
+          "code": "SNA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "SNA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "SNA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "SNA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "TBW": {
+      "name": "Technical and Business Writing",
+      "files": [
+        {
+          "code": "TBW-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "TBW-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "TBW-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "TBW-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "TOA": {
+      "name": "Theory of Automata and Formal Languages",
+      "files": [
+        {
+          "code": "TOA-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "TOA-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "TOA-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "TOA-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    },
+    "WEB": {
+      "name": "Web Technologies",
+      "files": [
+        {
+          "code": "WEB-01",
+          "title": "Course map",
+          "kind": "Guide"
+        },
+        {
+          "code": "WEB-02",
+          "title": "Core notes",
+          "kind": "Notes"
+        },
+        {
+          "code": "WEB-03",
+          "title": "Practice sheet",
+          "kind": "Practice"
+        },
+        {
+          "code": "WEB-04",
+          "title": "Revision questions",
+          "kind": "Revision"
+        }
+      ]
+    }
+  },
+  "titles": {
+    "Analysis of Algorithms": "ALG",
+    "Application of ICT": "ICT",
+    "Applications of ICT": "ICT",
+    "Applications of ICT Lab": "ICTL",
+    "Applications of Information and Communication Technologies": "ICT",
+    "Applications of Information and Communication Technologies Lab": "ICTL",
+    "Applications of Machine Learning": "AML",
+    "Applied Physics": "PHY",
+    "Applied Physics Lab": "PHYL",
+    "Artificial Intelligence": "AI",
+    "Business Process Engineering": "BPE",
+    "Calculus and Analytical Geometry": "CAL",
+    "Civics and Community Management": "CIV",
+    "Cloud Computing": "CLD",
+    "Computer Architecture": "CA",
+    "Computer Organization and Assembly Language": "COAL",
+    "Computer Organization and Assembly Language Lab": "COALL",
+    "Computer Vision": "CV",
+    "Data Science": "DS",
+    "Database Administration and Management": "DBA",
+    "Database Systems": "DBS",
+    "Database Systems Lab": "DBSL",
+    "Digital Logic Design": "DLD",
+    "Digital Logic Design Lab": "DLDL",
+    "Discrete Structure": "DIS",
+    "Entrepreneurship": "ENT",
+    "Fehm-e-Quran I": "FEQ1",
+    "Fehm-e-Quran III": "FEQ3",
+    "Functional English": "ENG",
+    "Game Design and Development": "GAME",
+    "Human Computer Interaction": "HCI",
+    "Ideology and Constitution of Pakistan": "ICP",
+    "Information Security": "SEC",
+    "Introduction to Economics": "ECO",
+    "Introduction to Management": "MGT",
+    "Islamic Studies": "ISL",
+    "Linear Algebra": "LA",
+    "Machine Learning": "ML",
+    "Math Deficiency I": "MATH",
+    "Mobile Application Development": "MAD",
+    "Object Oriented Programming": "OOP",
+    "Object Oriented Programming Lab": "OOPL",
+    "Pakistan Studies": "PKS",
+    "Parallel and Distributed Computing": "PDC",
+    "Professional Practices": "PP",
+    "Programming Fundamentals": "PF",
+    "Programming Fundamentals Lab": "PFL",
+    "Quran Translation I": "QT1",
+    "Quran Translation III": "QT3",
+    "Quran Translation V": "QT5",
+    "Quran Translation VII": "QT7",
+    "Software Design and Architecture": "SDA",
+    "Software Engineering": "SE",
+    "Software Requirement Engineering": "SRE",
+    "System and Network Administration": "SNA",
+    "Technical and Business Writing": "TBW",
+    "Theory of Automata and Formal Languages": "TOA",
+    "Web Technologies": "WEB"
+  }
+}

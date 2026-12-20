@@ -1,0 +1,49 @@
+@model AdminHomeViewModel
+@{
+    ViewData["Title"] = "Review";
+}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Admin</p>
+        <h1 class="page-title">Review</h1>
+        <p class="page-sub">@Model.TotalClasses wiki posts waiting</p>
+    </div>
+</div>
+
+<partial name="_Alerts" />
+
+@if (Model.PendingPosts.Count == 0)
+{
+    <div class="empty-card">No pending posts.</div>
+}
+else
+{
+    <div class="review-list">
+        @foreach (var item in Model.PendingPosts)
+        {
+            <article class="review-card">
+                <div>
+                    <strong>@item.Title</strong>
+                    @if (!string.IsNullOrWhiteSpace(item.Body))
+                    {
+                        <p>@item.Body</p>
+                    }
+                </div>
+                <div class="review-actions">
+                    <form asp-action="ApproveWiki" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="solid-btn" type="submit">Approve</button>
+                    </form>
+                    <form asp-action="RejectWiki" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="text-btn" type="submit">Reject</button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+    <partial name="_Pager" model="@(new PagerModel { Page = Model.Page, PageCount = Model.PageCount, Controller = "Admin", Action = "Review" })" />
+}

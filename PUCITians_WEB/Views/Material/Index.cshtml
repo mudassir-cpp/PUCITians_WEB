@@ -1,0 +1,69 @@
+@model RepoBrowseViewModel
+@{
+    ViewData["Title"] = "Material";
+    var parts = string.IsNullOrEmpty(Model.Path) ? Array.Empty<string>() : Model.Path.Split('/');
+}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Material</p>
+        <h1 class="page-title">@(parts.Length == 0 ? "Study folders" : parts[^1])</h1>
+        <p class="page-sub">Click a folder to open it. A file opens in the senior repo.</p>
+    </div>
+</div>
+
+<form method="get" class="join-bar">
+    @if (!string.IsNullOrEmpty(Model.Path))
+    {
+        <input type="hidden" name="path" value="@Model.Path" />
+    }
+    <input class="form-control" name="q" value="@Model.Query" placeholder="Search folders and files" />
+    <button class="solid-btn" type="submit">Search</button>
+    @if (!string.IsNullOrEmpty(Model.Query))
+    {
+        <a class="text-btn" href="/Material">Clear</a>
+    }
+</form>
+
+<p class="crumb">
+    <a asp-action="Index">Material</a>
+    @{
+        var walk = "";
+        foreach (var part in parts)
+        {
+            walk = string.IsNullOrEmpty(walk) ? part : walk + "/" + part;
+            <span> / </span>
+            <a asp-action="Index" asp-route-path="@walk">@part</a>
+        }
+    }
+</p>
+
+@if (Model.Folders.Count == 0 && Model.Files.Count == 0)
+{
+    <div class="empty-card">@(string.IsNullOrEmpty(Model.Query) ? "This folder has no files besides books, which are left out." : "Nothing matched that search.")</div>
+}
+else
+{
+    <div class="work-list">
+        @foreach (var folder in Model.Folders)
+        {
+            <a class="work-row" href="/Material?path=@Uri.EscapeDataString(folder.Path)">
+                <span class="work-icon">F</span>
+                <span>
+                    <strong>@folder.Name</strong>
+                    <small>@(string.IsNullOrEmpty(Model.Query) ? "Folder" : folder.Path)</small>
+                </span>
+            </a>
+        }
+        @foreach (var file in Model.Files)
+        {
+            <a class="work-row" href="@file.Url" target="_blank" rel="noopener">
+                <span class="work-icon">D</span>
+                <span>
+                    <strong>@file.Name</strong>
+                    <small>@(string.IsNullOrEmpty(Model.Query) ? "File" : file.Path)</small>
+                </span>
+            </a>
+        }
+    </div>
+}

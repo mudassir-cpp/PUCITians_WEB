@@ -1,0 +1,32 @@
+@model List<CalendarItem>
+@{
+    ViewData["Title"] = "Calendar";
+    var year = (int)ViewBag.Year;
+    var month = (int)ViewBag.Month;
+    var prev = new DateTime(year, month, 1).AddMonths(-1);
+    var next = new DateTime(year, month, 1).AddMonths(1);
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Deadlines</p>
+        <h1 class="page-title">@ViewBag.Label</h1>
+    </div>
+    <div>
+        <a class="text-btn" href="/Calendar?year=@prev.Year&month=@prev.Month">Previous</a>
+        <a class="text-btn" href="/Calendar?year=@next.Year&month=@next.Month">Next</a>
+    </div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="empty-card">No assignment or quiz is due this month.</div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <div class="grade-row">
+            <span>@item.Day.AddHours(5).ToString("dd MMM") · @item.ClassTitle</span>
+            <strong>@item.Kind · @item.Title</strong>
+        </div>
+    }
+}

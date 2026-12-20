@@ -21,4 +21,6 @@ public class Announcement
     public string Body { get; set; } = "";
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public bool IsPinned { get; set; }
 }

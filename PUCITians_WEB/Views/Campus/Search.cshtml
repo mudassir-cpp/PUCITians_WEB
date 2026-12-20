@@ -1,0 +1,34 @@
+@model List<SearchHit>
+@{
+    ViewData["Title"] = "Search";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Find</p>
+        <h1 class="page-title">Search</h1>
+    </div>
+</div>
+<form method="get" class="join-bar">
+    <input class="form-control" name="q" value="@ViewBag.Query" placeholder="Class, announcement, or folder" />
+    <button class="solid-btn" type="submit">Search</button>
+</form>
+@if (string.IsNullOrWhiteSpace(ViewBag.Query as string) || (ViewBag.Query as string)!.Length < 2)
+{
+    <div class="empty-card">Type at least two letters.</div>
+}
+else if (Model.Count == 0)
+{
+    <div class="empty-card">Nothing matched that search.</div>
+}
+else
+{
+    <div class="work-list">
+        @foreach (var hit in Model)
+        {
+            <a class="work-row" href="@hit.Url">
+                <span class="work-icon">@hit.Kind.Substring(0, 1)</span>
+                <span><strong>@hit.Title</strong><small>@hit.Kind · @hit.Detail</small></span>
+            </a>
+        }
+    </div>
+}

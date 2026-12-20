@@ -1,0 +1,28 @@
+@model List<DayClassItem>
+@{
+    ViewData["Title"] = "Today";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Timetable</p>
+        <h1 class="page-title">Today</h1>
+        <p class="page-sub">@ViewBag.DayName</p>
+    </div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="empty-card">No class is placed on today's timetable.</div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <a class="stream-card" href="@(User.IsInRole("Admin") ? "/Admin" : User.IsInRole("Teacher") ? $"/Teacher/Class/{item.Id}" : $"/Student/Class/{item.Id}")">
+            <div class="stream-avatar">@item.MeetTime</div>
+            <div>
+                <strong>@item.Title</strong>
+                <p class="mb-0">@item.Teacher</p>
+            </div>
+        </a>
+    }
+}

@@ -1,71 +1,73 @@
 @model AdminHomeViewModel
 @{
-    ViewData["Title"] = "Admin Home";
+    ViewData["Title"] = "Classes";
+    var tones = new[] { "#e07a5f", "#7dcea0", "#f2c14e", "#c9b6e4", "#7eb6d9", "#f4a28c" };
+    var openCreate = TempData.Peek("Error") != null;
 }
 
-<div class="mt-4">
-    <h2>Admin Home</h2>
-    <p>Welcome, @Model.Name. Create classes, add teachers, and approve wiki posts.</p>
-
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">@TempData["Success"]</div>
-    }
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger">@TempData["Error"]</div>
-    }
-
-    <div class="box">
-        <h4>Classes</h4>
-        <ul>
-            @foreach (var item in Model.Classes)
-            {
-                <li>@item.Title <span class="text-muted">(@item.InviteCode)</span></li>
-            }
-        </ul>
-        <form asp-action="CreateClass" method="post" class="row g-2 align-items-end mt-2">
-            @Html.AntiForgeryToken()
-            <div class="col-md-4">
-                <label class="form-label" for="newClassTitle">Title</label>
-                <input class="form-control form-control-sm" id="newClassTitle" name="newClassTitle" value="@Model.NewClassTitle" />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="teacherEmail">Teacher email</label>
-                <input class="form-control form-control-sm" id="teacherEmail" name="teacherEmail" value="@Model.TeacherEmail" />
-            </div>
-            <div class="col-auto">
-                <button class="btn btn-primary btn-sm" type="submit">Create class</button>
-            </div>
-        </form>
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Admin</p>
+        <h1 class="page-title">Classes</h1>
+        <p class="page-sub">@Model.TotalClasses classes · @Model.Counts.Enrollments enrollments · page @Model.Page of @Model.PageCount</p>
     </div>
-
-    <div class="box">
-        <h4>Pending Wiki Posts</h4>
-        @if (Model.PendingPosts.Count == 0)
-        {
-            <p class="text-muted mb-0">No pending posts.</p>
-        }
-        else
-        {
-            <ul class="list-unstyled">
-                @foreach (var item in Model.PendingPosts)
-                {
-                    <li class="d-flex align-items-center gap-2 mb-2">
-                        <span>@item.Title</span>
-                        <form asp-action="ApproveWiki" method="post" class="d-inline">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="id" value="@item.Id" />
-                            <button class="btn btn-success btn-sm" type="submit">Approve</button>
-                        </form>
-                        <form asp-action="RejectWiki" method="post" class="d-inline">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="id" value="@item.Id" />
-                            <button class="btn btn-danger btn-sm" type="submit">Reject</button>
-                        </form>
-                    </li>
-                }
-            </ul>
-        }
+    <div class="review-actions">
+        <a class="text-btn" asp-action="Review">Approve wiki</a>
+        <button class="solid-btn" type="button" id="toggle-create">Create class</button>
     </div>
 </div>
+
+<partial name="_Alerts" />
+<partial name="_CampusNotices" model="Model.Notices" />
+
+<form asp-action="Announce" method="post" class="composer">
+    @Html.AntiForgeryToken()
+    <p class="section-label">Campus announcement</p>
+    <input class="form-control mb-2" name="title" placeholder="Title" />
+    <textarea class="form-control mb-2" name="body" rows="3" placeholder="Message for every class"></textarea>
+    <button class="solid-btn" type="submit">Send to everyone</button>
+</form>
+
+<form asp-action="CreateClass" method="post" class="join-panel @(openCreate ? null : "is-closed")" id="create-panel">
+    @Html.AntiForgeryToken()
+    <div>
+        <label class="form-label" for="newClassTitle">Class name</label>
+        <input class="form-control" id="newClassTitle" name="newClassTitle" value="@Model.NewClassTitle" />
+    </div>
+    <div>
+        <label class="form-label" for="teacherEmail">Teacher email</label>
+        <input class="form-control" id="teacherEmail" name="teacherEmail" value="@Model.TeacherEmail" />
+    </div>
+    <button class="solid-btn" type="submit">Create</button>
+</form>
+
+@if (Model.Classes.Count == 0)
+{
+    <div class="empty-card">No classes yet.</div>
+}
+else
+{
+    <div class="class-grid">
+        @foreach (var item in Model.Classes)
+        {
+            var tone = tones[item.Id % tones.Length];
+            var size = Model.ClassSizes.FirstOrDefault(s => s.Id == item.Id);
+            <div class="class-card">
+                <div class="class-card-banner" style="background:@tone">
+                        <h3>@item.Title</h3>
+                        <p>@item.TeacherName</p>
+                    </div>
+                    <div class="class-card-body">
+                        <span>@item.Cohort</span>
+                        <span>@(item.IsArchived ? "Archived" : $"{size?.Students ?? 0} students")</span>
+                    </div>
+                    <form asp-action="ArchiveClass" method="post" class="class-card-body">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="text-btn" type="submit">@(item.IsArchived ? "Restore class" : "Archive class")</button>
+                    </form>
+            </div>
+        }
+    </div>
+    <partial name="_Pager" model="@(new PagerModel { Page = Model.Page, PageCount = Model.PageCount, Controller = "Admin", Action = "Index" })" />
+}

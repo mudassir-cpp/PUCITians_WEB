@@ -1,0 +1,18 @@
+@model PagerModel
+@if (Model.PageCount > 1)
+{
+    <nav class="pager" aria-label="Pages">
+        @if (Model.Page > 1)
+        {
+            <a class="text-btn" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.Page - 1)">Previous</a>
+        }
+        @for (var i = 1; i <= Model.PageCount; i++)
+        {
+            <a class="pager-num @(i == Model.Page ? "active" : null)" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@i">@i</a>
+        }
+        @if (Model.Page < Model.PageCount)
+        {
+            <a class="text-btn" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.Page + 1)">Next</a>
+        }
+    </nav>
+}

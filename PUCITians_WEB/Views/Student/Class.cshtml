@@ -1,0 +1,85 @@
+@model ClassPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var tones = new[] { "#e07a5f", "#7dcea0", "#f2c14e", "#c9b6e4", "#7eb6d9", "#f4a28c" };
+    var tone = tones[Model.Id % tones.Length];
+    var tab = Context.Request.Query["tab"].ToString();
+    if (tab is not ("work" or "grades" or "chat" or "attend" or "quiz"))
+        tab = "stream";
+}
+
+<section class="class-banner" style="background:@tone">
+    <p class="class-kicker">@Model.Instructor · @Model.InviteCode</p>
+    <h1>@Model.Title</h1>
+</section>
+
+<div class="class-tabs" role="tablist">
+    <button type="button" class="@(tab == "stream" ? "active" : null)" data-tab="stream">Stream</button>
+    <button type="button" class="@(tab == "work" ? "active" : null)" data-tab="work">Classwork</button>
+    <button type="button" class="@(tab == "grades" ? "active" : null)" data-tab="grades">Grades</button>
+    <button type="button" class="@(tab == "chat" ? "active" : null)" data-tab="chat">Chat</button>
+    <button type="button" class="@(tab == "attend" ? "active" : null)" data-tab="attend">Attend</button>
+    <button type="button" class="@(tab == "quiz" ? "active" : null)" data-tab="quiz">Quiz</button>
+</div>
+
+<partial name="_Alerts" />
+
+<section class="tab-panel @(tab == "stream" ? "active" : null)" id="tab-stream">
+    <div class="stream-layout">
+        <div>
+            <div class="toolbar">
+                <button type="button" class="text-btn" id="refresh-feed" data-class-id="@Model.Id" data-feed-url="@Url.Action("Feed", "Student")">Refresh stream</button>
+            </div>
+            <div id="feed">
+                <partial name="_AnnouncementFeed" model="Model.Announcements" />
+            </div>
+        </div>
+        <aside class="rail">
+            <div class="rail-card">
+                <h2>Class code</h2>
+                <p class="code-text">@Model.InviteCode</p>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="tab-panel @(tab == "work" ? "active" : null)" id="tab-work">
+    <div class="panel-head">
+        <h2>Classwork</h2>
+    </div>
+    <p class="text-muted">Click a folder to open the study files.</p>
+    <partial name="_MaterialList" model="Model.Materials" />
+    <partial name="_Assignments" model="Model" />
+</section>
+
+<section class="tab-panel @(tab == "grades" ? "active" : null)" id="tab-grades">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Your grades</h2>
+            <a asp-action="PrintMarks" asp-route-id="@Model.Id">Print</a>
+        </div>
+        @if (Model.VisibleMarks.Count == 0)
+        {
+            <p class="text-muted mb-0">No grades are shared yet.</p>
+        }
+        else
+        {
+            @foreach (var item in Model.VisibleMarks)
+            {
+                <div class="grade-row">
+                    <span>@item.Column</span>
+                    <strong>@(item.Score?.ToString("0.##") ?? "—")</strong>
+                </div>
+            }
+            @if (Model.GradeCount > 0)
+            {
+                <div class="grade-row">
+                    <span>Shared total</span>
+                    <strong>@Model.GradeTotal?.ToString("0.##") from @Model.GradeCount marks</strong>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<partial name="_ClassBoard" model="Model" />

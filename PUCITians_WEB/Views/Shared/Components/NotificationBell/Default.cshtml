@@ -1,11 +1,11 @@
 @model PUCITians_WEB.ViewComponents.NotificationBellViewModel
 
-<div class="nav-item dropdown me-2" id="notification-bell">
-    <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        Notifications
-        <span class="badge bg-danger" id="notification-count" style="@(Model.UnreadCount == 0 ? "display:none" : null)">@Model.UnreadCount</span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" id="notification-list" style="min-width: 280px;">
+<div class="dropdown" id="notification-bell">
+    <button class="text-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Alerts
+        <span class="alert-count" id="notification-count" style="@(Model.UnreadCount == 0 ? "display:none" : null)">@Model.UnreadCount</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" id="notification-list">
         @if (Model.Items.Count == 0)
         {
             <li><span class="dropdown-item-text text-muted" id="notification-empty">No new notifications</span></li>
@@ -25,6 +25,15 @@
                     }
                 </li>
             }
+        }
+        @if (User.IsInRole("Student") && Model.UnreadCount > 0)
+        {
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form asp-controller="Student" asp-action="MarkRead" method="post">
+                    <button class="dropdown-item" type="submit">Mark as read</button>
+                </form>
+            </li>
         }
     </ul>
 </div>

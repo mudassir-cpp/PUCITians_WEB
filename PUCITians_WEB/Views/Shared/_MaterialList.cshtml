@@ -1,0 +1,26 @@
+@model List<MaterialItem>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-card">No classwork posted yet.</div>
+}
+else
+{
+    @foreach (var group in Model.GroupBy(m => m.Kind))
+    {
+        <h2 class="section-label">@group.Key</h2>
+        <div class="work-list">
+            @foreach (var item in group)
+            {
+                var local = item.Url.StartsWith("/Material", StringComparison.OrdinalIgnoreCase) || item.Url.StartsWith("/Campus", StringComparison.OrdinalIgnoreCase);
+                <a class="work-row" href="@item.Url" target="@(local ? null : "_blank")" rel="@(local ? null : "noopener")">
+                    <span class="work-icon">@(string.IsNullOrEmpty(item.Kind) ? "M" : item.Kind.Substring(0, 1))</span>
+                    <span>
+                        <strong>@item.Title</strong>
+                        <small>@(string.IsNullOrEmpty(item.Code) ? item.Kind : item.Code + " · " + item.Kind)</small>
+                    </span>
+                </a>
+            }
+        </div>
+    }
+}

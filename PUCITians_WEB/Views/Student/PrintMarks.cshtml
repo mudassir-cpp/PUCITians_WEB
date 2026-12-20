@@ -1,0 +1,23 @@
+@model ClassPageViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@Model.Title marks</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="p-4">
+    <h1>@Model.Title</h1>
+    <p>Shared marks only. Hidden columns are left out.</p>
+    <ul>
+        @foreach (var item in Model.VisibleMarks)
+        {
+            <li>@item.Column: @(item.Score?.ToString("0.##") ?? "—")</li>
+        }
+    </ul>
+    <a href="/Student/Class/@Model.Id">Back to class</a>
+</body>
+</html>
